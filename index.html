@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVIVE PERSONAL GYM｜忙しい30代のための科学的パーソナルトレーニング</title>
+<meta name="description" content="週2回60分、完全個室のパーソナルトレーニング。忙しいビジネスパーソンのための科学的ボディメイク。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+:root {
+  --primary: #FF6D00;
+  --primary-dark: #E65100;
+  --accent: #FF6D00;
+  --bg: #0D1117;
+  --bg-dark: #161B22;
+  --bg-card: #1C232D;
+  --white: #FFFFFF;
+  --text: #E8EAED;
+  --text-muted: #9AA4B2;
+  --border: rgba(255, 109, 0, 0.15);
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 900; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 700; }
+p { font-size: 1rem; }
+img { max-width: 100%; }
+a { color: inherit; }
+
+.section-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+section { padding: 96px 0; }
+.section-eyebrow {
+  font-family: 'Oswald', sans-serif;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title { margin-bottom: 16px; }
+.section-title .accent { color: var(--primary); }
+.section-lead { color: var(--text-muted); max-width: 640px; margin-bottom: 48px; }
+.center { text-align: center; }
+.center .section-lead { margin-left: auto; margin-right: auto; }
+
+/* scroll progress */
+.scroll-indicator {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--primary); z-index: 200; width: 0%;
+}
+
+/* nav */
+#mainNav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px;
+  transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+}
+#mainNav.scrolled {
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  padding: 12px 40px;
+}
+.nav-logo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 50px;
+  background: var(--primary); color: #fff;
+  font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,109,0,0.4); }
+
+/* hero */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: linear-gradient(135deg, #0D1117 0%, #161B22 55%, #2A1608 100%);
+  position: relative; overflow: hidden;
+  padding: 140px 0 100px;
+}
+.hero-blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px); opacity: 0.18;
+  animation: float 9s ease-in-out infinite;
+}
+.blob-1 { width: 480px; height: 480px; background: var(--primary); top: -120px; right: -100px; }
+.blob-2 { width: 380px; height: 380px; background: #FF9E40; bottom: -140px; left: -120px; animation-delay: 2s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-24px) scale(1.06); }
+}
+.hero-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 50px;
+  background: rgba(255,109,0,0.12); border: 1px solid var(--border);
+  color: var(--primary); font-size: 0.85rem; font-weight: 700;
+  margin-bottom: 28px;
+}
+.hero h1 { margin-bottom: 24px; }
+.hero h1 .accent { color: var(--primary); }
+.hero-sub { color: var(--text-muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 40px; }
+.hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 36px; border-radius: 50px;
+  background: var(--primary); color: #fff;
+  font-size: 1rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(255,109,0,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,109,0,0.5); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 32px; border-radius: 50px;
+  border: 1px solid var(--border-soft); color: var(--text);
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: var(--primary); background: rgba(255,109,0,0.06); }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap;
+}
+.hero-stat .num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2rem; font-weight: 700; color: var(--white);
+}
+.hero-stat .num span { color: var(--primary); font-size: 1.2rem; margin-left: 2px; }
+.hero-stat .label { color: var(--text-muted); font-size: 0.82rem; }
+
+/* wave */
+.wave { line-height: 0; }
+.wave svg { display: block; width: 100%; height: 80px; }
+
+/* problem */
+.problem { background: var(--bg-dark); }
+.problem-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+.problem-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 32px 28px;
+}
+.problem-card .material-icons {
+  color: var(--text-muted); font-size: 2rem; margin-bottom: 16px;
+  background: rgba(255,255,255,0.05); border-radius: 12px; padding: 10px;
+}
+.problem-card p { color: var(--text); font-weight: 500; }
+.problem-close { text-align: center; color: var(--text-muted); font-size: 1.05rem; }
+.problem-close strong { color: var(--white); }
+
+/* solution */
+.solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.solution-visual {
+  background: linear-gradient(135deg, rgba(255,109,0,0.15), rgba(255,158,64,0.05));
+  border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 40px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.solution-point { display: flex; gap: 14px; align-items: flex-start; }
+.solution-point .material-icons { color: var(--primary); font-size: 1.5rem; }
+.solution-point h3 { margin-bottom: 4px; font-size: 1.05rem; }
+.solution-point p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* features */
+.features { background: var(--bg-dark); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.feature-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 32px 24px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.feature-card:hover { transform: translateY(-4px); border-color: var(--border); }
+.feature-card .material-icons {
+  color: var(--primary); font-size: 2rem; margin-bottom: 18px;
+  background: rgba(255,109,0,0.1); border-radius: 12px; padding: 12px;
+}
+.feature-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+.feature-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* results */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+.stat {
+  text-align: center; padding: 40px 20px;
+  background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius);
+}
+.stat-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 3rem; font-weight: 700; color: var(--primary); line-height: 1;
+}
+.stat-num span { font-size: 1.4rem; }
+.stat-label { color: var(--text-muted); margin-top: 12px; font-size: 0.9rem; }
+.stats-note { color: var(--text-muted); font-size: 0.78rem; text-align: center; }
+
+/* testimonials */
+.testimonials { background: var(--bg-dark); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.testimonial-card .stars { color: var(--primary); display: flex; }
+.testimonial-card .stars .material-icons { font-size: 1.1rem; }
+.testimonial-card blockquote { color: var(--text); font-size: 0.95rem; flex: 1; }
+.testimonial-meta { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-weight: 600; color: #fff;
+}
+.av-1 { background: linear-gradient(135deg, #FF6D00, #FF9E40); }
+.av-2 { background: linear-gradient(135deg, #37474F, #607D8B); }
+.av-3 { background: linear-gradient(135deg, #4E342E, #8D6E63); }
+.testimonial-meta .name { font-weight: 700; font-size: 0.9rem; }
+.testimonial-meta .attr { color: var(--text-muted); font-size: 0.78rem; }
+
+/* pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.price-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 40px 32px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.price-card.featured { border: 2px solid var(--primary); box-shadow: 0 8px 40px rgba(255,109,0,0.15); }
+.price-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: #fff;
+  font-size: 0.75rem; font-weight: 700; padding: 5px 18px; border-radius: 50px;
+  white-space: nowrap;
+}
+.price-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.price-desc { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 20px; }
+.price-amount { font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--white); }
+.price-amount .unit { font-size: 0.95rem; color: var(--text-muted); font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
+.price-features { list-style: none; margin: 24px 0 32px; flex: 1; }
+.price-features li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; color: var(--text-muted); font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+.price-features .material-icons { color: var(--primary); font-size: 1.1rem; }
+.price-card .btn-primary, .price-card .btn-ghost { justify-content: center; }
+.pricing-note { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 28px; }
+
+/* faq */
+.faq { background: var(--bg-dark); }
+.faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq-item {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; cursor: pointer; font-weight: 700; font-size: 0.95rem;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .material-icons { color: var(--primary); transition: transform 0.25s; flex-shrink: 0; }
+.faq-item[open] summary .material-icons { transform: rotate(180deg); }
+.faq-answer { padding: 0 24px 20px; color: var(--text-muted); font-size: 0.92rem; }
+
+/* cta */
+.final-cta { position: relative; overflow: hidden; }
+.cta-box {
+  background: linear-gradient(135deg, #1C232D 0%, #2A1608 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 72px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-box h2 { margin-bottom: 16px; }
+.cta-box p { color: var(--text-muted); margin-bottom: 36px; }
+.cta-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 20px; }
+.cta-note .material-icons { font-size: 0.95rem; vertical-align: -2px; color: var(--primary); }
+
+/* footer */
+footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 48px 24px 40px; text-align: center;
+}
+footer .nav-logo { font-size: 1.2rem; }
+.footer-info { color: var(--text-muted); font-size: 0.82rem; margin-top: 16px; }
+.footer-sample {
+  margin-top: 24px; display: inline-block;
+  padding: 8px 18px; border-radius: 50px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft);
+  color: var(--text-muted); font-size: 0.75rem;
+}
+
+/* animation */
+.fi { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fi.visible { opacity: 1; transform: translateY(0); }
+.fi.delay-1 { transition-delay: 0.1s; }
+.fi.delay-2 { transition-delay: 0.2s; }
+.fi.delay-3 { transition-delay: 0.3s; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  section { padding: 56px 0; }
+  .nav-links { display: none; }
+  #mainNav { padding: 14px 20px; }
+  #mainNav.scrolled { padding: 10px 20px; }
+  .hero { padding: 120px 0 72px; }
+  .hero-stats { gap: 24px; }
+  .problem-list, .grid-3, .grid-4, .stats-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .solution-grid { grid-template-columns: 1fr; }
+  .cta-box { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-indicator" id="scrollBar"></div>
+
+<nav id="mainNav">
+  <a href="#top" class="nav-logo">REVIVE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#problem">お悩み</a></li>
+    <li><a href="#features">特徴</a></li>
+    <li><a href="#results">実績</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">無料カウンセリング</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="material-icons" style="font-size:1rem;">bolt</span>忙しい30代のためのパーソナルジム</span>
+    <h1 class="fi">週2回、60分。<br>数字で変わる、<span class="accent">あなたの身体。</span></h1>
+    <p class="hero-sub fi delay-1">仕事に追われて運動が後回しになっていませんか。REVIVEは完全個室×科学的アプローチで、限られた時間でも結果を出すパーソナルトレーニングジムです。</p>
+    <div class="hero-cta-row fi delay-2">
+      <a href="#contact" class="btn-primary"><span class="material-icons">arrow_forward</span>無料カウンセリングを予約</a>
+      <a href="#features" class="btn-ghost">REVIVEの特徴を見る</a>
+    </div>
+    <div class="hero-stats fi delay-3">
+      <div class="hero-stat"><div class="num">94<span>%</span></div><div class="label">3ヶ月継続率</div></div>
+      <div class="hero-stat"><div class="num">-5.8<span>kg</span></div><div class="label">平均体重変化（3ヶ月）</div></div>
+      <div class="hero-stat"><div class="num">60<span>分</span></div><div class="label">1回あたりの所要時間</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <p class="section-eyebrow">Problem</p>
+    <h2 class="section-title">こんな悩み、<span class="accent">ありませんか？</span></h2>
+    <p class="section-lead">REVIVEに通う方の多くが、最初は同じ悩みを抱えていました。</p>
+    <div class="problem-list">
+      <div class="problem-card fi"><span class="material-icons">schedule</span><p>仕事が忙しくて、ジムに通う時間がとれない</p></div>
+      <div class="problem-card fi delay-1"><span class="material-icons">trending_down</span><p>自己流のトレーニングや食事制限で、結果が出ずに挫折した</p></div>
+      <div class="problem-card fi delay-2"><span class="material-icons">groups</span><p>大型ジムの雰囲気が苦手で、人の目が気になって集中できない</p></div>
+    </div>
+    <p class="problem-close fi">その悩み、意志の弱さではなく<strong>「仕組み」の問題</strong>です。</p>
+  </div>
+</section>
+
+<div class="wave" style="background: var(--bg-dark);">
+  <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,45 C180,90 360,5 540,45 C720,85 900,10 1080,45 C1200,68 1360,28 1440,42 L1440,90 L0,90 Z" fill="#0D1117"/>
+  </svg>
+</div>
+
+<section class="solution" id="solution">
+  <div class="section-inner">
+    <div class="solution-grid">
+      <div>
+        <p class="section-eyebrow">Solution</p>
+        <h2 class="section-title">続けられる理由は、<br><span class="accent">科学と設計</span>にある。</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">REVIVEは「頑張り」に頼りません。体組成データに基づくプログラム設計と、生活に無理なく組み込めるスケジューリングで、忙しい人でも続けられる仕組みをつくります。</p>
+        <a href="#pricing" class="btn-ghost">料金プランを見る<span class="material-icons" style="font-size:1.1rem;">chevron_right</span></a>
+      </div>
+      <div class="solution-visual fi">
+        <div class="solution-point">
+          <span class="material-icons">monitor_weight</span>
+          <div><h3>体組成データで現状を可視化</h3><p>毎回の計測データをもとに、感覚ではなく数字でプログラムを調整します。</p></div>
+        </div>
+        <div class="solution-point">
+          <span class="material-icons">event_available</span>
+          <div><h3>仕事に合わせた通いやすい設計</h3><p>朝7時〜夜23時まで営業。急な予定変更も前日までLINEで振替できます。</p></div>
+        </div>
+        <div class="solution-point">
+          <span class="material-icons">restaurant</span>
+          <div><h3>我慢しない食事サポート</h3><p>外食・飲み会前提の現実的な食事アドバイス。糖質制限の強要はしません。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-inner center">
+    <p class="section-eyebrow">Features</p>
+    <h2 class="section-title">REVIVEが選ばれる<span class="accent">4つの理由</span></h2>
+    <p class="section-lead">初めての方でも安心して始められる環境を整えています。</p>
+    <div class="grid-4">
+      <div class="feature-card fi"><span class="material-icons">lock</span><h3>完全個室・完全予約制</h3><p>他の利用者と顔を合わせない専用空間。人の目を気にせずトレーニングに集中できます。</p></div>
+      <div class="feature-card fi delay-1"><span class="material-icons">science</span><h3>科学的プログラム</h3><p>体組成・姿勢・可動域の初回分析をもとに、あなた専用のメニューを設計します。</p></div>
+      <div class="feature-card fi delay-2"><span class="material-icons">checkroom</span><h3>手ぶらでOK</h3><p>ウェア・シューズ・タオル・ドリンクを無料レンタル。仕事帰りにそのまま通えます。</p></div>
+      <div class="feature-card fi delay-3"><span class="material-icons">chat</span><h3>LINEで毎日サポート</h3><p>食事の写真を送るだけでトレーナーがアドバイス。セッション外でも伴走します。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="background: var(--bg-dark);">
+  <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,45 C180,90 360,5 540,45 C720,85 900,10 1080,45 C1200,68 1360,28 1440,42 L1440,90 L0,90 Z" fill="#0D1117"/>
+  </svg>
+</div>
+
+<section class="results" id="results">
+  <div class="section-inner center">
+    <p class="section-eyebrow">Results</p>
+    <h2 class="section-title">数字が語る、<span class="accent">REVIVEの成果</span></h2>
+    <p class="section-lead">2023年の開業以来、多くのビジネスパーソンの身体を変えてきました。</p>
+    <div class="stats-grid">
+      <div class="stat fi"><div class="stat-num">350<span>+</span></div><div class="stat-label">累計会員数</div></div>
+      <div class="stat fi delay-1"><div class="stat-num">94<span>%</span></div><div class="stat-label">3ヶ月プログラム継続率</div></div>
+      <div class="stat fi delay-2"><div class="stat-num">4.8<span>/5.0</span></div><div class="stat-label">会員満足度</div></div>
+    </div>
+    <p class="stats-note">※ 数値はサンプルです（架空店舗のデモページのため）</p>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-inner center">
+    <p class="section-eyebrow">Voice</p>
+    <h2 class="section-title">会員の<span class="accent">声</span></h2>
+    <p class="section-lead">同じ悩みを持っていた方々の変化をご紹介します。</p>
+    <div class="grid-3">
+      <div class="testimonial-card fi">
+        <div class="stars"><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span></div>
+        <blockquote>「営業で外食が多く諦めていましたが、食事を我慢しない方針が自分に合っていました。3ヶ月でマイナス6kg。スーツのサイズが変わりました。」</blockquote>
+        <div class="testimonial-meta"><div class="testimonial-avatar av-1">T</div><div><div class="name">T.K 様</div><div class="attr">30代・営業職</div></div></div>
+      </div>
+      <div class="testimonial-card fi delay-1">
+        <div class="stars"><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span></div>
+        <blockquote>「大型ジムは続かなかったのに、ここは1年続いています。完全個室と予約制のおかげで『行けば必ずやる』環境になるのが大きいです。」</blockquote>
+        <div class="testimonial-meta"><div class="testimonial-avatar av-2">M</div><div><div class="name">M.S 様</div><div class="attr">40代・経営者</div></div></div>
+      </div>
+      <div class="testimonial-card fi delay-2">
+        <div class="stars"><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star</span><span class="material-icons">star_half</span></div>
+        <blockquote>「デスクワークで肩こりと腰痛がひどかったのですが、姿勢改善メニューで体が軽くなりました。見た目より先に不調が消えたのが驚きです。」</blockquote>
+        <div class="testimonial-meta"><div class="testimonial-avatar av-3">Y</div><div><div class="name">Y.A 様</div><div class="attr">30代・エンジニア</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="background: var(--bg-dark);">
+  <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,45 C180,90 360,5 540,45 C720,85 900,10 1080,45 C1200,68 1360,28 1440,42 L1440,90 L0,90 Z" fill="#0D1117"/>
+  </svg>
+</div>
+
+<section class="pricing" id="pricing">
+  <div class="section-inner center">
+    <p class="section-eyebrow">Pricing</p>
+    <h2 class="section-title">シンプルな<span class="accent">料金プラン</span></h2>
+    <p class="section-lead">入会金・事務手数料はすべて込み。追加料金は一切ありません。</p>
+    <div class="pricing-grid">
+      <div class="price-card fi">
+        <div class="price-name">ライト</div>
+        <p class="price-desc">まずは運動習慣をつくりたい方に</p>
+        <div class="price-amount">¥19,800<span class="unit"> /月</span></div>
+        <ul class="price-features">
+          <li><span class="material-icons">check</span>月4回（週1回）60分</li>
+          <li><span class="material-icons">check</span>体組成測定</li>
+          <li><span class="material-icons">check</span>ウェア・タオル無料</li>
+        </ul>
+        <a href="#contact" class="btn-ghost">このプランで相談する</a>
+      </div>
+      <div class="price-card featured fi delay-1">
+        <div class="price-badge">いちばん選ばれています</div>
+        <div class="price-name">スタンダード</div>
+        <p class="price-desc">確実に身体を変えたい方に</p>
+        <div class="price-amount">¥34,800<span class="unit"> /月</span></div>
+        <ul class="price-features">
+          <li><span class="material-icons">check</span>月8回（週2回）60分</li>
+          <li><span class="material-icons">check</span>LINE食事サポート付き</li>
+          <li><span class="material-icons">check</span>体組成測定＋姿勢分析</li>
+          <li><span class="material-icons">check</span>前日まで振替無料</li>
+        </ul>
+        <a href="#contact" class="btn-primary">このプランで相談する</a>
+      </div>
+      <div class="price-card fi delay-2">
+        <div class="price-name">プレミアム</div>
+        <p class="price-desc">短期集中で仕上げたい方に</p>
+        <div class="price-amount">¥59,800<span class="unit"> /月</span></div>
+        <ul class="price-features">
+          <li><span class="material-icons">check</span>月12回（週3回）60分</li>
+          <li><span class="material-icons">check</span>専属トレーナー指名制</li>
+          <li><span class="material-icons">check</span>食事完全マネジメント</li>
+          <li><span class="material-icons">check</span>優先予約枠</li>
+        </ul>
+        <a href="#contact" class="btn-ghost">このプランで相談する</a>
+      </div>
+    </div>
+    <p class="pricing-note">すべて税込表記。回数の翌月繰越が可能です。</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-inner center">
+    <p class="section-eyebrow">FAQ</p>
+    <h2 class="section-title">よくある<span class="accent">質問</span></h2>
+    <p class="section-lead">その他のご質問は無料カウンセリングでお気軽にどうぞ。</p>
+    <div class="faq-list" style="text-align: left;">
+      <details class="faq-item fi">
+        <summary>運動が全くの初心者でも大丈夫ですか？<span class="material-icons">expand_more</span></summary>
+        <p class="faq-answer">会員の約7割が運動未経験からのスタートです。初回の体力測定をもとに、無理のない強度から始めるのでご安心ください。</p>
+      </details>
+      <details class="faq-item fi delay-1">
+        <summary>仕事の都合で予定が変わりやすいのですが、予約の変更はできますか？<span class="material-icons">expand_more</span></summary>
+        <p class="faq-answer">前日22時までならLINEから無料で振替可能です。キャンセル料もかかりません。</p>
+      </details>
+      <details class="faq-item fi delay-2">
+        <summary>食事制限は厳しいですか？<span class="material-icons">expand_more</span></summary>
+        <p class="faq-answer">極端な糖質制限や禁酒の強要はしません。外食や飲み会がある前提で、現実的に続けられる食事の選び方をお伝えします。</p>
+      </details>
+      <details class="faq-item fi delay-3">
+        <summary>無料カウンセリングでは何をしますか？<span class="material-icons">expand_more</span></summary>
+        <p class="faq-answer">体組成測定と目標のヒアリング（約45分）を行い、あなたに合ったプランをご提案します。当日の入会義務は一切ありません。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="section-inner">
+    <div class="cta-box fi">
+      <p class="section-eyebrow">Free Counseling</p>
+      <h2>変わるなら、<span style="color: var(--primary);">今日が最短。</span></h2>
+      <p>まずは45分の無料カウンセリングで、あなたの身体の現在地を知ることから始めましょう。</p>
+      <a href="#top" class="btn-primary"><span class="material-icons">event_available</span>無料カウンセリングを予約する</a>
+      <p class="cta-note"><span class="material-icons">check_circle</span> 入会義務なし　<span class="material-icons">check_circle</span> 勧誘なし　<span class="material-icons">check_circle</span> 手ぶらでOK</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="nav-logo">REVIVE<span>.</span></a>
+  <p class="footer-info">REVIVE PERSONAL GYM｜営業時間 7:00-23:00（不定休）</p>
+  <span class="footer-sample">このページはWeb制作ポートフォリオ用のサンプルサイトです。実在の店舗・サービスではありません。</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const items = Array.from(document.querySelectorAll('.fi'));
+  const show = el => el.classList.add('visible');
+  if (!('IntersectionObserver' in window)) { items.forEach(show); }
+  else {
+    const io = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { show(entry.target); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.06 });
+    items.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) show(el);
+      else io.observe(el);
+    });
+  }
+  const mainNav = document.getElementById('mainNav');
+  const scrollBar = document.getElementById('scrollBar');
+  window.addEventListener('scroll', () => {
+    mainNav.classList.toggle('scrolled', window.scrollY > 40);
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    scrollBar.style.width = scrolled + '%';
+  }, { passive: true });
+});
+</script>
+</body>
+</html>
